@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+
+{% block title %}Create Invoice - {{ block.super }}{% endblock title %}
+
+{% block content %}
+    <h2>Generate Validated Invoice</h2>
+
+    {# Non-field errors (raised inside clean() without add_error) appear here #}
+    {% if form.non_field_errors %}
+        <div style="color: #b91c1c; background: #fee2e2; padding: 10px; margin-bottom: 12px;">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div style="margin-bottom: 14px;">
+                <div><strong>{{ field.label_tag }}</strong></div>
+                <div>{{ field }}</div>
+                {% if field.help_text %}
+                    <small style="color: #475569;">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                    <div style="color: #dc2626;">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Validate & Create Invoice</button>
+    </form>
+{% endblock content %}

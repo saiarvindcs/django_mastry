@@ -1,0 +1,13 @@
+{% extends "core/base.html" %}
+
+{% block title %}New Order - {{ block.super }}{% endblock title %}
+
+{% block content %}
+    <h2>Create New Order</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit Order</button>
+    </form>
+{% endblock content %}

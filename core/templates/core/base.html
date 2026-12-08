@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}{{ company_name }}{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'core/css/main.css' %}">
+</head>
+<body>
+    {% include "core/partials/navbar.html" %}
+
+    <hr>
+    <main>
+        {% block content %}
+            <p>Default workspace view.</p>
+        {% endblock content %}
+    </main>
+    <hr>
+
+    <footer>
+        {% block footer %}
+            <small>Support: {{ support_email }} | Active Route: {{ request.path }}</small>
+        {% endblock footer %}
+    </footer>
+</body>
+</html>

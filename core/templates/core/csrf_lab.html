@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+
+{% block title %}CSRF Security Lab - {{ block.super }}{% endblock title %}
+
+{% block content %}
+    <h2>CSRF Protection Lab (Form + Fetch API)</h2>
+
+    <h3>1. Standard HTML Form (With {% templatetag openblock %} csrf_token {% templatetag closeblock %})</h3>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="note" value="Legitimate Form Submission" required>
+        <button type="submit">Submit Protected Form</button>
+    </form>
+
+    {% if form_message %}
+        <p style="color: #15803d;"><strong>{{ form_message }}</strong></p>
+    {% endif %}
+
+    <hr>
+
+    <h3>2. JavaScript Fetch API (Testing X-CSRFToken Header)</h3>
+    <button type="button" onclick="sendAjax(true)">Send POST WITH X-CSRFToken (200 OK)</button>
+    <button type="button" onclick="sendAjax(false)">Send POST WITHOUT Token (403 Blocked)</button>
+    <pre id="ajax-result" style="background: #e2e8f0; padding: 10px; margin-top: 10px;">Click a button above to test...</pre>
+
+    <script>
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== "") {
+                const cookies = document.cookie.split(";");
+                for (let cookie of cookies) {
+                    cookie = cookie.trim();
+                    if (cookie.startsWith(name + "=")) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        async function sendAjax(includeToken) {
+            const headers = { "Content-Type": "application/json" };
+            if (includeToken) {
+                headers["X-CSRFToken"] = getCookie("csrftoken");
+            }
+
+            const res = await fetch("{% url 'csrf-ajax-endpoint' %}", {
+                method: "POST",
+                headers: headers,
+                body: JSON.stringify({ action: "approve_payout", amount: 9000 })
+            });
+
+            const text = await res.text();
+            document.getElementById("ajax-result").textContent = `HTTP ${res.status}:\n${text}`;
+        }
+    </script>
+{% endblock content %}

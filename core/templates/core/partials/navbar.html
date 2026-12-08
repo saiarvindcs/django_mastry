@@ -1,0 +1,9 @@
+<nav>
+    <strong>{{ company_name }}</strong> |
+    <a href="{% url 'order-board' %}">Orders Board</a> |
+    <a href="{% url 'order-create' %}">+ New Order</a> |
+    <a href="{% url 'invoice-board' %}">Invoices Board</a> |
+    <a href="{% url 'invoice-create' %}">+ New Invoice</a> |
+    <a href="{% url 'csrf-lab' %}">CSRF Lab</a> |
+    <a href="{% url 'system-status' %}">System Status</a>
+</nav>

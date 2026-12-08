@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+
+{% block title %}Invoices Ledger - {{ block.super }}{% endblock title %}
+
+{% block content %}
+    <h2>Invoices Ledger</h2>
+    <ul>
+        {% for inv in invoices %}
+            <li>
+                <strong>{{ inv.invoice_no }}</strong> — INR {{ inv.amount|floatformat:2 }}
+                ({% if inv.paid %}Settled{% else %}Unpaid{% endif %})
+            </li>
+        {% empty %}
+            <li>No invoices generated.</li>
+        {% endfor %}
+    </ul>
+{% endblock content %}

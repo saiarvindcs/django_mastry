@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+
+{% block title %}{{ board_title|title }} - {{ block.super }}{% endblock title %}
+
+{% block content %}
+    <h2>{{ board_title|title }}</h2>
+    <p>Total Active Orders: <strong>{{ orders|length }}</strong></p>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount (INR)</th>
+                <th>Priority Tier</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ order.order_id|upper }}</td>
+                <td>{{ order.customer|default:"Walk-in Client" }}</td>
+                <td>{{ order.total|floatformat:2 }}</td>
+                <td>
+                    {% if order.total >= 5000 %}
+                        <strong>High Value</strong>
+                    {% else %}
+                        Standard
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No orders available right now.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}

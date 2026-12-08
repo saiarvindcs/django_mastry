@@ -16,8 +16,15 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
+
+from core import views
+from core.views import cart_manager_view,theme_cookie_view
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("", views.home_view, name="home"),
+    path("api/",include("core.urls")),
+    path("cart/", cart_manager_view),
+    path("theme/", theme_cookie_view),
 ]
